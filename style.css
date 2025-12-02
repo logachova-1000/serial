@@ -1,0 +1,232 @@
+/* ===== ФОН САЙТУ (ліс) ===== */
+body {
+    margin: 0;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background: url("images/poster2_big.jpg") no-repeat center center fixed;
+    background-size: cover;
+    color: #f7f2d9;
+    overflow: auto;
+}
+
+/* ===== КНИЖКА ===== */
+.page {
+    width: 900px;
+    margin: 40px auto;
+    padding: 35px 50px;
+    position: relative;
+
+    /* ДВА ФОНА: тень + обложка */
+    background-image:
+        linear-gradient(135deg, rgba(0,0,0,0.35), rgba(0,0,0,0.45)),
+        url("images/cover.jpg");
+
+    /* Градиент — cover, Книга — растягиваем по ширине */
+    background-size:
+        cover,
+        100% auto;
+
+    background-position:
+        center,
+        top;
+
+    background-repeat:
+        no-repeat,
+        no-repeat;
+
+    border: 4px solid #ffcc33;
+    border-radius: 16px;
+
+    box-shadow:
+        0 0 25px rgba(255, 215, 100, 0.65),
+        0 0 55px rgba(255, 200, 50, 0.35),
+        0 20px 40px rgba(0, 0, 0, 0.6);
+
+    transform: scale(0.85);
+    transform-origin: top center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    animation: glow 3s infinite ease-in-out;
+}
+
+
+
+/* УСИЛЕНИЕ СВЕЧЕНИЯ ПРИ НАВЕДЕНИИ */
+.page:hover {
+    transform: scale(0.88) translateY(-5px);
+    box-shadow:
+        0 0 35px rgba(255, 225, 120, 0.85),
+        0 0 75px rgba(255, 205, 70, 0.55),
+        0 28px 50px rgba(0,0,0,0.75);
+}
+
+/* 🔥 ПУЛЬСАЦИЯ РАМКИ */
+@keyframes glow {
+    0% {
+        box-shadow:
+            0 0 20px rgba(255, 205, 90, 0.55),
+            0 0 50px rgba(255, 200, 50, 0.35),
+            0 20px 40px rgba(0,0,0,0.6);
+    }
+    50% {
+        box-shadow:
+            0 0 35px rgba(255, 225, 120, 0.85),
+            0 0 70px rgba(255, 210, 80, 0.50),
+            0 20px 40px rgba(0,0,0,0.6);
+    }
+    100% {
+        box-shadow:
+            0 0 20px rgba(255, 205, 90, 0.55),
+            0 0 50px rgba(255, 200, 50, 0.35),
+            0 20px 40px rgba(0,0,0,0.6);
+    }
+}
+
+/* ✨ МАГИЧЕСКАЯ ПЫЛЬ ВДОЛЬ РАМКИ */
+.page .dust {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: radial-gradient(circle, #ffe9a9, transparent);
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    animation: dustFloat 3s infinite ease-out;
+}
+
+/* 10 частиц по периметру */
+.dust:nth-child(1)  { top: -10px; left: 10%; animation-delay: 0s; }
+.dust:nth-child(2)  { top: -10px; left: 40%; animation-delay: 0.4s; }
+.dust:nth-child(3)  { top: -10px; left: 70%; animation-delay: 0.8s; }
+
+.dust:nth-child(4)  { bottom: -10px; left: 20%; animation-delay: 1.2s; }
+.dust:nth-child(5)  { bottom: -10px; left: 55%; animation-delay: 1.6s; }
+
+.dust:nth-child(6)  { top: 20%; left: -10px; animation-delay: 0.3s; }
+.dust:nth-child(7)  { top: 60%; left: -10px; animation-delay: 1.3s; }
+
+.dust:nth-child(8)  { top: 30%; right: -10px; animation-delay: 0.7s; }
+.dust:nth-child(9)  { top: 70%; right: -10px; animation-delay: 1.7s; }
+
+.dust:nth-child(10) { top: 50%; right: -10px; animation-delay: 2s; }
+
+/* Анимация искр */
+@keyframes dustFloat {
+    0% {
+        transform: translateY(0) scale(0.3);
+        opacity: 0;
+    }
+    30% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-35px) scale(1);
+        opacity: 0;
+    }
+}
+
+/* ===== ЗАГОЛОВОК ===== */
+h1 {
+    text-align: center;
+    font-size: 52px;
+    letter-spacing: 2px;
+
+    background: linear-gradient(180deg, #f2d48f 0%, #c49b3a 35%, #6e3e0a 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow:
+        3px 3px 0 rgba(0, 0, 0, 0.4),
+        6px 6px 0 rgba(0, 0, 0, 0.3);
+
+    margin-top: 0;
+}
+
+/* ===== ПІДЗАГОЛОВКИ ===== */
+h2 {
+    color: #ffdd8a;
+    font-size: 32px;
+    text-shadow: 0 0 6px #000;
+}
+
+/* ===== ТЕКСТ ===== */
+p, li {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* ===== ПОСИЛАННЯ ===== */
+a {
+    color: #7fd3ff;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+a:hover {
+    color: #ffe66b;
+    text-shadow: 0 0 6px rgba(255, 230, 107, 0.7);
+}
+
+/* ===== ГАЛЕРЕЯ ===== */
+.gallery {
+    text-align: center;
+}
+
+.gallery img {
+    border: 3px solid #ffcc33;
+    border-radius: 10px;
+    margin: 12px;
+    transition: 0.2s;
+}
+
+.gallery img:hover {
+    transform: scale(1.06);
+    border-color: #ffe66b;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.6);
+}
+
+/* ===== РОЗДІЛЬНА ЛІНІЯ ===== */
+hr {
+    border: none;
+    border-top: 3px solid #ffcc33;
+    margin: 20px 0 30px;
+}
+
+/* ✨ МАГІЯ ЧАСТИНОК НА ФОНІ ===== */
+.magic {
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.magic:before,
+.magic:after {
+    content: "";
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: radial-gradient(circle, #ffe9a9, transparent);
+    border-radius: 50%;
+    animation: float 6s infinite linear;
+}
+
+.magic:before {
+    top: 85%;
+    left: 25%;
+    animation-duration: 8s;
+}
+
+.magic:after {
+    top: 90%;
+    left: 70%;
+    animation-duration: 10s;
+}
+
+@keyframes float {
+    0%   { transform: translateY(0);      opacity: 0.4; }
+    50%  { transform: translateY(-40px); opacity: 0.8; }
+    100% { transform: translateY(-80px); opacity: 0;   }
+}
